@@ -197,6 +197,26 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 .calc-cta{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .calc-cta p{margin:0;color:var(--muted)}
 @media (max-width:800px){.calc,.think{grid-template-columns:1fr}.big b{font-size:2.8rem}.result .yr{font-size:3.4rem}}
+/* formularz diagnozy */
+.fbox{text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px;margin:28px auto 0;max-width:620px}
+.fbox h3{margin:0 0 .3em;font-size:1.25rem;color:var(--navy)}
+.fbox .fintro{margin:0 0 18px;color:var(--muted);font-size:1rem}
+.fld{margin-bottom:18px}
+.fld label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px}
+.fld .hint{display:block;font-weight:400;font-size:.92rem;color:var(--muted)}
+.fld input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.75em .9em;border:2px solid #c9d3dd;border-radius:10px;background:#fff;color:var(--ink);min-height:52px}
+.fld input:focus{outline:3px solid #bfe9cf;border-color:var(--green)}
+.agree{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px;margin:6px 0 16px;cursor:pointer;font-size:.97rem;color:var(--ink)}
+.agree input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.fbox .btn{width:100%;margin:4px 0 0;font-size:1.1rem;cursor:pointer;font-family:inherit}
+.fbox .btn[disabled]{opacity:.6;cursor:wait}
+.rodo{font-size:.88rem;color:var(--muted);margin:14px 0 0;line-height:1.5}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.fmsg{display:none;border-radius:12px;padding:16px;margin-top:14px;font-size:1rem}
+.fmsg.ok{display:block;background:#dcf5e5;color:#0d5c2b}
+.fmsg.err{display:block;background:#fde8e8;color:#8a1f1f}
+.orline{margin:30px 0 0;color:var(--muted)}
+@media (max-width:560px){.fbox{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -460,11 +480,36 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
   <div class="wrap contact">
     <span class="eyebrow">Kontakt</span>
     <h2>Zamów bezpłatną diagnozę swojego warsztatu</h2>
-    <p class="lead" style="margin:0 auto">Napisz nazwę warsztatu i miasto. Odpiszemy z krótką diagnozą na piśmie: co działa, a co odbiera Ci klientów. Przeczytasz ją, kiedy będziesz mieć chwilę.</p>
-    <a class="btn btn-primary" href="mailto:widoczniwmapach@gmail.com?subject=Bezp%C5%82atna%20diagnoza%20warsztatu&amp;body=Dzie%C5%84%20dobry%2C%0A%0Aprosz%C4%99%20o%20bezp%C5%82atn%C4%85%20diagnoz%C4%99%20warsztatu.%0A%0ANazwa%20warsztatu%3A%20%0AMiasto%3A%20%0A">Napisz do nas</a>
-    <div><a class="mail" href="mailto:widoczniwmapach@gmail.com">widoczniwmapach@gmail.com</a></div>
+    <p class="lead" style="margin:0 auto">Wypełnij krótki formularz. Sprawdzimy, jak Twój warsztat wygląda w Mapach Google, i odpiszemy z diagnozą na piśmie: co działa, a co odbiera Ci klientów. Przeczytasz ją, kiedy będziesz mieć chwilę.</p>
+
+    <form class="fbox" id="diagForm" novalidate>
+      <h3>Bezpłatna diagnoza wizytówki Google</h3>
+      <p class="fintro">3 pola i jedno kliknięcie. Zajmie to około minuty.</p>
+      <div class="fld">
+        <label for="f-firma">Nazwa warsztatu</label>
+        <input id="f-firma" name="firma" type="text" required maxlength="150" autocomplete="organization" placeholder="np. Auto-Serwis Kowalski">
+      </div>
+      <div class="fld">
+        <label for="f-gdzie">Miasto albo link do wizytówki w Mapach Google<span class="hint">Wystarczy samo miasto. Link przyspieszy sprawę, ale nie jest konieczny.</span></label>
+        <input id="f-gdzie" name="gdzie" type="text" required maxlength="500" placeholder="np. Radom">
+      </div>
+      <div class="fld">
+        <label for="f-email">Twój e-mail<span class="hint">Na ten adres wyślemy diagnozę.</span></label>
+        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" placeholder="np. biuro@twojwarsztat.pl">
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-www">Zostaw to pole puste</label><input id="f-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="agree" for="f-zgoda">
+        <input id="f-zgoda" name="zgoda" type="checkbox" value="tak" required>
+        <span id="zgodaTxt">Zgadzam się, żeby Widoczni w Mapach (Borys Markiewicz) wysłali mi na podany e-mail diagnozę mojej wizytówki wraz z propozycją usług, czyli informację handlową (art. 398 Prawa komunikacji elektronicznej). Zgodę mogę wycofać w każdej chwili, pisząc na widoczniwmapach@gmail.com.</span>
+      </label>
+      <button class="btn btn-primary" type="submit" id="fSend">Wyślij zgłoszenie</button>
+      <div class="fmsg" id="fMsg" role="status" aria-live="polite"></div>
+      <p class="rodo">Administratorem Twoich danych jest Borys Markiewicz („Widoczni w Mapach”), kontakt: widoczniwmapach@gmail.com. Dane z formularza wykorzystamy, żeby przygotować i wysłać diagnozę oraz odpowiedzieć na Twoje pytania. Masz prawo do dostępu do danych, ich poprawienia, usunięcia i sprzeciwu. Pełna informacja: <a href="prywatnosc.html#formularz">prywatność i dane osobowe</a>.</p>
+    </form>
+
+    <p class="orline">Wolisz napisać zwykły e-mail?</p>
+    <div><a class="mail" href="mailto:widoczniwmapach@gmail.com?subject=Bezp%C5%82atna%20diagnoza%20warsztatu&amp;body=Dzie%C5%84%20dobry%2C%0A%0Aprosz%C4%99%20o%20bezp%C5%82atn%C4%85%20diagnoz%C4%99%20warsztatu.%0A%0ANazwa%20warsztatu%3A%20%0AMiasto%3A%20%0A">widoczniwmapach@gmail.com</a></div>
     <button type="button" class="copy" id="copyMail">Skopiuj adres e-mail</button>
-    <p class="small" style="margin:8px 0 0">Jeśli przycisk nie otwiera poczty, skopiuj adres i napisz do nas ze swojej skrzynki.</p>
     <p class="small" style="margin-top:14px">Wysyłając wiadomość, przekazujesz nam dane potrzebne do odpowiedzi. Szczegóły w <a href="prywatnosc.html">informacji o danych i prywatności</a>.</p>
   </div>
 </section>
@@ -484,5 +529,31 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <script>(function(){var m=document.querySelector('.mcta'),h=document.querySelector('.hero'),k=document.getElementById('kontakt');function u(){var y=window.scrollY,past=y>h.offsetTop+h.offsetHeight-80,atK=k.getBoundingClientRect().top<window.innerHeight;m.classList.toggle('show',past&&!atK);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 <script>(function(){var r=document.getElementById('lost');if(!r)return;function f(n,a,b,c){var d=n%10,e=n%100;return n===1?a:(d>=2&&d<=4&&(e<12||e>14))?b:c}function u(){var n=+r.value,y=n*12;document.getElementById('lostVal').textContent=n;document.getElementById('lostTxt').textContent=f(n,'klient','klientów','klientów')+' w miesiącu';r.setAttribute('aria-valuetext',n+' '+document.getElementById('lostTxt').textContent);document.getElementById('yearVal').textContent=y;document.getElementById('yearTxt').textContent=f(y,'klient','klientów','klientów')+', którzy mogli przyjechać do Ciebie.';}r.addEventListener('input',u);u();})();</script>
 <script>(function(){var b=document.getElementById('copyMail');if(!b)return;b.addEventListener('click',function(){var a='widoczniwmapach@gmail.com';function ok(){b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent='Skopiuj adres e-mail'},2500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok,function(){prompt('Skopiuj adres:',a)})}else{prompt('Skopiuj adres:',a)}});})();</script>
+<script>(function(){
+/* Adres skryptu Google (Wdróż > Aplikacja internetowa), kończy się na /exec. Pusty = formularz otwiera pocztę z gotową wiadomością. */
+var ENDPOINT='';
+var ZGODA_WERSJA='zgoda-v1-2026-12-03';
+var f=document.getElementById('diagForm');if(!f)return;
+var msg=document.getElementById('fMsg'),btn=document.getElementById('fSend');
+function say(t,cls,html){msg.className='fmsg '+cls;if(html)msg.innerHTML=t;else msg.textContent=t;msg.focus&&msg.setAttribute('tabindex','-1');}
+function mailto(d){var b='Dzień dobry,\n\nproszę o bezpłatną diagnozę wizytówki Google.\n\nNazwa warsztatu: '+d.firma+'\nMiasto / link do wizytówki: '+d.gdzie+'\nMój e-mail: '+d.email+'\n\nZgoda: '+document.getElementById('zgodaTxt').textContent+'\n';return 'mailto:widoczniwmapach@gmail.com?subject='+encodeURIComponent('Bezpłatna diagnoza: '+d.firma)+'&body='+encodeURIComponent(b);}
+f.addEventListener('submit',function(e){e.preventDefault();
+ var firma=f.firma.value.trim(),gdzie=f.gdzie.value.trim(),email=f.email.value.trim(),bad=null;
+ if(!firma)bad=[f.firma,'Wpisz nazwę warsztatu.'];
+ else if(!gdzie)bad=[f.gdzie,'Wpisz miasto albo wklej link do wizytówki.'];
+ else if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))bad=[f.email,'Sprawdź adres e-mail, wygląda na niepełny.'];
+ else if(!f.zgoda.checked)bad=[f.zgoda,'Zaznacz zgodę. Bez niej nie możemy wysłać Ci diagnozy, bo zawiera propozycję usług.'];
+ if(bad){say(bad[1],'err');bad[0].focus();return;}
+ if(f.www.value)return;
+ var d={firma:firma,gdzie:gdzie,email:email};
+ if(!ENDPOINT){location.href=mailto(d);say('Otworzyliśmy Twoją pocztę z gotową wiadomością. Kliknij w niej „Wyślij”. Jeśli poczta się nie otworzyła, napisz na widoczniwmapach@gmail.com.','ok');return;}
+ btn.disabled=true;btn.textContent='Wysyłam…';
+ var p=new URLSearchParams({firma:firma,gdzie:gdzie,email:email,zgoda:'tak',zgoda_wersja:ZGODA_WERSJA,zgoda_tresc:document.getElementById('zgodaTxt').textContent,www:''});
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:p}).then(function(){
+  f.reset();say('Dziękujemy! Zgłoszenie dotarło. Diagnozę wyślemy na '+email+'. Sprawdź też folder „Spam”.','ok');
+ }).catch(function(){
+  say('Nie udało się wysłać formularza. <a href="'+mailto(d).replace(/"/g,'&quot;')+'">Kliknij tutaj</a>, żeby wysłać zgłoszenie e-mailem, albo napisz na widoczniwmapach@gmail.com.','err',true);
+ }).then(function(){btn.disabled=false;btn.textContent='Wyślij zgłoszenie';});
+});})();</script>
 </body>
 </html>
