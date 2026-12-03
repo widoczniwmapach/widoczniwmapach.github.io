@@ -50,7 +50,9 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdro
 .nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 .nav ul a:hover{color:var(--green-d)}
 .nav .btn{padding:.6em 1.1em;min-height:42px;font-size:.95rem}
-@media (max-width:860px){.nav ul{display:none}}
+.nav ul a,.logo,.nav .btn{white-space:nowrap}
+@media (max-width:1060px){.nav ul{gap:18px}}
+@media (max-width:980px){.nav ul{display:none}}
 @media (max-width:480px){.nav .btn{display:none}.logo{font-size:1.05rem}}
 
 /* hero */
@@ -162,6 +164,19 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
   footer{padding-bottom:90px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* cennik */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.price h3{font-size:1.15rem;margin-bottom:.3em}
+.price .amt{font-size:2rem;font-weight:800;color:var(--navy);line-height:1.1;margin:.2em 0 .5em}
+.price .amt small{font-size:1rem;font-weight:600;color:var(--muted)}
+.price p{margin:0;color:var(--muted);font-size:.98rem}
+.price.hl{border:2px solid var(--green);box-shadow:var(--shadow)}
+.price .tagf{align-self:flex-start;background:#dcf5e5;color:var(--green-d);font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:10px;letter-spacing:.03em}
+.freebar{background:#dcf5e5;border-radius:var(--r);padding:18px 22px;margin-bottom:22px;color:var(--ink);font-size:1.05rem}
+.freebar b{color:var(--green-d)}
+@media (max-width:900px){.prices{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.prices{grid-template-columns:1fr}}
 /* kalkulator */
 .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
 .calc .card{padding:30px}
@@ -197,6 +212,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
         <li><a href="#co-robimy">Co robimy</a></li>
         <li><a href="#jak">Jak pracujemy</a></li>
         <li><a href="#pilotaz">Bez ryzyka</a></li>
+        <li><a href="#cennik">Cennik</a></li>
         <li><a href="#faq">Pytania</a></li>
       </ul>
     </nav>
@@ -394,6 +410,30 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
   </div>
 </section>
 
+<!-- CENNIK -->
+<section id="cennik">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Cennik</span>
+      <h2>Jasne ceny, bez umowy na lata</h2>
+      <p class="lead">Płacisz tylko za to, czego Twój warsztat naprawdę potrzebuje. Co dokładnie warto zrobić, powiemy po bezpłatnej diagnozie.</p>
+    </div>
+    <div class="freebar"><b>Za darmo dla każdego warsztatu:</b> diagnoza, plan napraw na piśmie i jedna naprawa z listy poniżej, którą sam wybierzesz (oprócz nowej strony).</div>
+    <div class="prices">
+      <div class="price hl"><span class="tagf">CO MIESIĄC</span><h3>Opieka nad wizytówką</h3><div class="amt">299 zł <small>/ miesiąc</small></div><p>Odpowiedzi na wszystkie nowe opinie, aktualne godziny, święta, usługi i zdjęcia, zgłaszanie opinii łamiących zasady Google i raport co miesiąc. Rezygnujesz z końcem dowolnego miesiąca.</p></div>
+      <div class="price"><h3>Uporządkowanie wizytówki Google</h3><div class="amt">399 zł</div><p>Nazwa, kategorie, godziny, usługi, opis, zdjęcia, atrybuty i działający link do strony.</p></div>
+      <div class="price"><h3>Strona warsztatu pod klucz</h3><div class="amt">1 999 zł</div><p>Kompletna strona z projektem, tekstami i publikacją: telefon na górze, usługi, opinie, dojazd, godziny i zdjęcia. Dopracowana na telefonie i komputerze, połączona z wizytówką Google.</p></div>
+      <div class="price"><h3>Zestaw do zbierania opinii</h3><div class="amt">199 zł</div><p>Kartka z kodem do zeskanowania telefonem, treść SMS-a i jedno zdanie dla mechanika przy wydawaniu auta.</p></div>
+      <div class="price"><h3>Odpowiedzi na zaległe opinie</h3><div class="amt">199 zł</div><p>Do 30 opinii z ostatnich 12 miesięcy, najpierw negatywne. Każdą odpowiedź akceptujesz przed publikacją.</p></div>
+      <div class="price"><h3>Poprawki obecnej strony</h3><div class="amt"><small>od</small> 399 zł</div><p>Na przykład telefon, który da się kliknąć, działający link z wizytówki i poprawki wyglądu na telefonie. Dokładną cenę podajemy na piśmie po diagnozie.</p></div>
+    </div>
+    <div class="calc-cta">
+      <a class="btn btn-primary" href="#kontakt">Zamów bezpłatną diagnozę</a>
+      <p>Najpierw diagnoza za darmo. Dopiero potem decydujesz, czy chcesz coś więcej.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="soft" id="faq">
   <div class="wrap">
@@ -402,7 +442,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <h2>Najczęstsze pytania</h2>
     </div>
     <div class="faq">
-      <details><summary>Ile to kosztuje?</summary><p>Diagnoza, plan napraw i jedna wybrana naprawa są bezpłatne. Stała opieka nad wizytówką kosztuje od 299 zł miesięcznie, bez umowy na lata. Pozostałe naprawy wyceniamy na piśmie po diagnozie, według tego, czego Twój warsztat naprawdę potrzebuje. Decyzja należy do Ciebie.</p></details>
+      <details><summary>Ile to kosztuje?</summary><p>Diagnoza, plan napraw i jedna wybrana naprawa są bezpłatne. Pełne ceny są w <a href="#cennik">cenniku</a>, na przykład stała opieka nad wizytówką kosztuje 299 zł miesięcznie, bez umowy na lata. Co warto zrobić najpierw, powiemy po diagnozie. Decyzja należy do Ciebie.</p></details>
       <details><summary>Czy usuniecie złe opinie?</summary><p>Nie da się uczciwie obiecać usunięcia opinii. Zgłaszamy przez oficjalny formularz Google tylko te opinie, które łamią zasady, na przykład spam albo obraźliwe treści. Na pozostałe pomagamy spokojnie odpowiedzieć, a najlepszą „odpowiedzią” na kilka złych opinii są dziesiątki nowych, prawdziwych.</p></details>
       <details><summary>Czy muszę dać Wam hasło do konta Google?</summary><p>Nie. Google pozwala dodać zarządcę wizytówki bez podawania hasła. Ty decydujesz o dostępie i możesz go odebrać jednym kliknięciem.</p></details>
       <details><summary>Czy działacie tylko w Radomiu?</summary><p>Nie. Wszystko załatwiamy przez internet i mailowo, więc możemy pomóc warsztatom z całej Polski.</p></details>
