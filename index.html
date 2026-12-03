@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Widoczni w Mapach – więcej klientów z Map Google dla warsztatów samochodowych</title>
-<meta name="description" content="Pomagamy warsztatom samochodowym wyglądać w internecie tak dobrze, jak pracują: opinie w Google, wizytówka w Mapach i strona, która działa na telefonie. Diagnoza i pierwsza naprawa za darmo.">
+<title>Widoczni w Mapach – więcej klientów z Map Google dla lokalnych firm</title>
+<meta name="description" content="Pomagamy lokalnym firmom wyglądać w internecie tak dobrze, jak pracują: opinie w Google, wizytówka w Mapach i strona, która działa na telefonie. Diagnoza i pierwsza naprawa za darmo.">
 <meta name="theme-color" content="#0f2a43">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
@@ -59,6 +59,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdro
 .hero{padding:72px 0 64px;background:radial-gradient(1200px 500px at 85% -10%,#e7f6ec 0,transparent 60%),linear-gradient(#fff,#f7fafb)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.who-for{font-size:1rem;color:var(--muted);margin:14px 0 0;max-width:40em}
+.who-for b{color:var(--navy)}
 .hero .note{font-size:.95rem;color:var(--muted);display:flex;gap:8px;align-items:center}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #d8f2e1;flex:none}
 @media (max-width:900px){.hero{padding:44px 0 48px}.hero-grid{grid-template-columns:1fr;gap:36px}}
@@ -246,9 +248,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Dla warsztatów samochodowych</span>
-      <h1>Więcej telefonów do warsztatu z&nbsp;Map Google</h1>
-      <p class="lead">Ty znasz się na autach. My zajmujemy się tym, jak Twój warsztat wygląda w internecie: opiniami, wizytówką w Mapach Google i stroną, która działa na telefonie. Ty dalej naprawiasz auta, a klient, który szuka mechanika w telefonie, trafia do Ciebie.</p>
+      <span class="eyebrow">Dla lokalnych firm</span>
+      <h1>Więcej telefonów od klientów z&nbsp;Map Google</h1>
+      <p class="lead">Ty znasz się na swojej robocie. My zajmujemy się tym, jak Twoja firma wygląda w internecie: opiniami, wizytówką w Mapach Google i stroną, która działa na telefonie. Ty robisz swoje, a klient, który szuka w telefonie mechanika, fryzjera czy hydraulika w okolicy, trafia do Ciebie.</p>
+      <p class="who-for"><b>Pomagamy m.in.:</b> warsztatom samochodowym, salonom fryzjerskim i kosmetycznym, gabinetom, restauracjom, firmom remontowym i innym lokalnym usługom.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#kontakt">Zamów bezpłatną diagnozę</a>
         <a class="btn btn-ghost" href="#co-robimy">Zobacz, co robimy</a>
@@ -256,8 +259,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <p class="note"><span class="dot" aria-hidden="true"></span>Diagnoza Twojej wizytówki i pierwsza naprawa za darmo. Bez umowy i bez podawania haseł.</p>
     </div>
 
-    <div class="mock" aria-label="Przykładowa wizytówka warsztatu w Mapach Google, uporządkowana według naszych zasad">
-      <span class="mock-label">PRZYKŁAD</span>
+    <div class="mock" aria-label="Przykładowa wizytówka firmy (warsztatu samochodowego) w Mapach Google, uporządkowana według naszych zasad">
+      <span class="mock-label">PRZYKŁAD: WARSZTAT</span>
       <div class="card gcard">
         <p class="gname" style="font-weight:700">Auto Serwis Przykładowy</p>
         <div class="stars"><b>4,8</b><span class="s" aria-hidden="true">★★★★★</span><span>(126 opinii)</span></div>
@@ -284,11 +287,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
     <div class="head">
       <span class="eyebrow">Policz sam</span>
       <h2>Ilu klientów w roku dzwoni do konkurencji zamiast do Ciebie?</h2>
-      <p class="lead">Klient z zepsutym autem widzi w Mapach kilka warsztatów obok siebie. Wybiera w kilka sekund: po gwiazdkach, liczbie opinii i tym, czy da się od razu zadzwonić. Nie znamy Twoich liczb, więc nie zgadujemy. Ty wiesz najlepiej.</p>
+      <p class="lead">Klient, który szuka usługi w okolicy, widzi w Mapach kilka firm obok siebie. Wybiera w kilka sekund: po gwiazdkach, liczbie opinii i tym, czy da się od razu zadzwonić. Nie znamy Twoich liczb, więc nie zgadujemy. Ty wiesz najlepiej.</p>
     </div>
     <div class="calc">
       <div class="card">
-        <label for="lost">Ilu klientów w miesiącu może wybierać inny warsztat, bo ma lepsze opinie albo działającą stronę?</label>
+        <label for="lost">Ilu klientów w miesiącu może wybierać inną firmę, bo ma lepsze opinie albo działającą stronę?</label>
         <input type="range" id="lost" min="1" max="20" value="5" aria-valuetext="5 klientów w miesiącu">
         <div class="scale"><span>1</span><span>10</span><span>20</span></div>
         <div class="big"><b id="lostVal">5</b><span id="lostTxt">klientów w miesiącu</span></div>
@@ -300,8 +303,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       </div>
     </div>
     <div class="think">
-      <div><b>Jeden klient to nie jedna naprawa</b><p>Kto raz zaufa warsztatowi, wraca na przegląd, wymianę opon i klimatyzację. Co roku.</p></div>
-      <div><b>Zadowolony klient przyprowadza kolejnych</b><p>Poleca warsztat rodzinie, znajomym i sąsiadom. Klient, który pojechał gdzie indziej, poleca tamten warsztat.</p></div>
+      <div><b>Jeden klient to nie jedna wizyta</b><p>Kto raz Ci zaufa, wraca. Do mechanika na przegląd, do fryzjera co kilka tygodni, do gabinetu na kolejną wizytę.</p></div>
+      <div><b>Zadowolony klient przyprowadza kolejnych</b><p>Poleca Cię rodzinie, znajomym i sąsiadom. Klient, który poszedł gdzie indziej, poleca tamtą firmę.</p></div>
       <div><b>Ten rachunek rośnie z każdym miesiącem</b><p>Wizytówka, która dziś nie przekonuje, jutro też nie przekona. Konkurencja w tym czasie zbiera kolejne opinie.</p></div>
     </div>
     <div class="calc-cta">
@@ -315,16 +318,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <section class="soft" id="problem">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Sprawdziliśmy to</span>
-      <h2>Wiele warsztatów wygląda w internecie gorzej, niż naprawdę pracuje</h2>
-      <p class="lead">Przejrzeliśmy wizytówki 266 warsztatów samochodowych z Radomia w Mapach Google. Wyniki:</p>
+      <span class="eyebrow">Przykład: warsztaty samochodowe</span>
+      <h2>Wiele firm wygląda w internecie gorzej, niż naprawdę pracuje</h2>
+      <p class="lead">Zaczęliśmy od warsztatów samochodowych i przejrzeliśmy wizytówki 266 warsztatów z Radomia w Mapach Google. Wyniki:</p>
     </div>
     <div class="stats">
       <div class="stat"><div class="num">6 na 10</div><p>nie ma własnej strony internetowej albo ma tylko profil na Facebooku.</p></div>
       <div class="stat"><div class="num">4 na 10</div><p>ma mniej niż 20 opinii, więc trudno mu konkurować z warsztatami, które mają ich setki.</p></div>
       <div class="stat"><div class="num">43</div><p>warsztaty mają średnią ocenę poniżej 4,3. A ocena to pierwsza liczba, którą klient widzi w Mapach.</p></div>
     </div>
-    <p class="source">Źródło: nasza analiza publicznych wizytówek w Mapach Google dla zapytania „warsztat samochodowy” w Radomiu, grudzień 2026.</p>
+    <p class="source">Źródło: nasza analiza publicznych wizytówek w Mapach Google dla zapytania „warsztat samochodowy” w Radomiu, grudzień 2026. Prowadzisz firmę w innej branży? To samo sprawdzimy za darmo w diagnozie Twojej firmy.</p>
   </div>
 </section>
 
@@ -341,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#12813b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.3 6.9 1-5 4.8 1.2 6.9L12 17.8 5.9 21l1.2-6.9-5-4.8 6.9-1z"/></svg></div>
         <h3>Więcej opinii od prawdziwych klientów</h3>
         <ul>
-          <li>Prosty sposób proszenia o opinię: kartka z kodem do zeskanowania telefonem przy kasie i SMS z linkiem. Zajmuje to kilka sekund przy wydawaniu kluczyków.</li>
+          <li>Prosty sposób proszenia o opinię: kartka z kodem do zeskanowania telefonem przy kasie i SMS z linkiem. Zajmuje to kilka sekund przy płaceniu albo odbiorze, np. przy wydawaniu kluczyków w warsztacie.</li>
           <li>Prosimy wszystkich klientów, nie tylko zadowolonych, zgodnie z zasadami Google.</li>
         </ul>
       </article>
@@ -365,7 +368,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#12813b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
         <h3>Strona, która działa na telefonie</h3>
         <ul>
-          <li>Naprawa obecnej strony albo nowa strona warsztatu pod klucz: szybka, czytelna i dopracowana.</li>
+          <li>Naprawa obecnej strony albo nowa strona firmy pod klucz: szybka, czytelna i dopracowana.</li>
           <li>Na górze przycisk „Zadzwoń”, usługi, opinie, dojazd i godziny.</li>
         </ul>
       </article>
@@ -378,7 +381,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Jak pracujemy</span>
-      <h2>Działamy jak dobry warsztat</h2>
+      <h2>Działamy jak dobry fachowiec</h2>
       <p class="lead">Najpierw diagnoza, potem plan napraw, dopiero potem naprawa. Nie musisz się znać na internecie ani nigdzie jeździć. Wszystko załatwiamy mailowo, kiedy masz chwilę. Bez umawiania się na rozmowy.</p>
     </div>
     <div class="steps">
@@ -414,7 +417,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <div>
         <span class="eyebrow" style="color:#7ee2a2">Sprawdź nas bez ryzyka</span>
         <h2>Diagnoza i pierwsza naprawa za darmo</h2>
-        <p>Wolimy pokazać, niż obiecywać. Każdy warsztat dostaje od nas bezpłatnie:</p>
+        <p>Wolimy pokazać, niż obiecywać. Każda firma dostaje od nas bezpłatnie:</p>
         <ul>
           <li>Diagnozę: wizytówka, opinie, strona i konkurencja w okolicy</li>
           <li>Plan napraw na piśmie, od tego, co kosztuje Cię najwięcej klientów</li>
@@ -436,14 +439,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
     <div class="head">
       <span class="eyebrow">Cennik</span>
       <h2>Jasne ceny, bez umowy na lata</h2>
-      <p class="lead">Płacisz tylko za to, czego Twój warsztat naprawdę potrzebuje. Co dokładnie warto zrobić, powiemy po bezpłatnej diagnozie.</p>
+      <p class="lead">Płacisz tylko za to, czego Twoja firma naprawdę potrzebuje. Co dokładnie warto zrobić, powiemy po bezpłatnej diagnozie.</p>
     </div>
-    <div class="freebar"><b>Za darmo dla każdego warsztatu:</b> diagnoza, plan napraw na piśmie i jedna naprawa z listy poniżej, którą sam wybierzesz (oprócz nowej strony).</div>
+    <div class="freebar"><b>Za darmo dla każdej firmy:</b> diagnoza, plan napraw na piśmie i jedna naprawa z listy poniżej, którą sam wybierzesz (oprócz nowej strony).</div>
     <div class="prices">
       <div class="price hl"><span class="tagf">CO MIESIĄC</span><h3>Opieka nad wizytówką</h3><div class="amt">299 zł <small>/ miesiąc</small></div><p>Odpowiedzi na wszystkie nowe opinie, aktualne godziny, święta, usługi i zdjęcia, zgłaszanie opinii łamiących zasady Google i raport co miesiąc. Rezygnujesz z końcem dowolnego miesiąca.</p></div>
       <div class="price"><h3>Uporządkowanie wizytówki Google</h3><div class="amt">399 zł</div><p>Nazwa, kategorie, godziny, usługi, opis, zdjęcia, atrybuty i działający link do strony.</p></div>
-      <div class="price"><h3>Strona warsztatu pod klucz</h3><div class="amt">1 999 zł</div><p>Kompletna strona z projektem, tekstami i publikacją: telefon na górze, usługi, opinie, dojazd, godziny i zdjęcia. Dopracowana na telefonie i komputerze, połączona z wizytówką Google.</p></div>
-      <div class="price"><h3>Zestaw do zbierania opinii</h3><div class="amt">199 zł</div><p>Kartka z kodem do zeskanowania telefonem, treść SMS-a i jedno zdanie dla mechanika przy wydawaniu auta.</p></div>
+      <div class="price"><h3>Strona firmy pod klucz</h3><div class="amt">1 999 zł</div><p>Kompletna strona z projektem, tekstami i publikacją: telefon na górze, usługi, opinie, dojazd, godziny i zdjęcia. Dopracowana na telefonie i komputerze, połączona z wizytówką Google.</p></div>
+      <div class="price"><h3>Zestaw do zbierania opinii</h3><div class="amt">199 zł</div><p>Kartka z kodem do zeskanowania telefonem, treść SMS-a i jedno zdanie, które Ty albo pracownik mówicie klientowi przy płaceniu lub odbiorze.</p></div>
       <div class="price"><h3>Odpowiedzi na zaległe opinie</h3><div class="amt">199 zł</div><p>Do 30 opinii z ostatnich 12 miesięcy, najpierw negatywne. Każdą odpowiedź akceptujesz przed publikacją.</p></div>
       <div class="price"><h3>Poprawki obecnej strony</h3><div class="amt"><small>od</small> 399 zł</div><p>Na przykład telefon, który da się kliknąć, działający link z wizytówki i poprawki wyglądu na telefonie. Dokładną cenę podajemy na piśmie po diagnozie.</p></div>
     </div>
@@ -465,11 +468,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <details><summary>Ile to kosztuje?</summary><p>Diagnoza, plan napraw i jedna wybrana naprawa są bezpłatne. Pełne ceny są w <a href="#cennik">cenniku</a>, na przykład stała opieka nad wizytówką kosztuje 299 zł miesięcznie, bez umowy na lata. Co warto zrobić najpierw, powiemy po diagnozie. Decyzja należy do Ciebie.</p></details>
       <details><summary>Czy usuniecie złe opinie?</summary><p>Nie da się uczciwie obiecać usunięcia opinii. Zgłaszamy przez oficjalny formularz Google tylko te opinie, które łamią zasady, na przykład spam albo obraźliwe treści. Na pozostałe pomagamy spokojnie odpowiedzieć, a najlepszą „odpowiedzią” na kilka złych opinii są dziesiątki nowych, prawdziwych.</p></details>
       <details><summary>Czy muszę dać Wam hasło do konta Google?</summary><p>Nie. Google pozwala dodać zarządcę wizytówki bez podawania hasła. Ty decydujesz o dostępie i możesz go odebrać jednym kliknięciem.</p></details>
-      <details><summary>Czy działacie tylko w Radomiu?</summary><p>Nie. Wszystko załatwiamy przez internet i mailowo, więc możemy pomóc warsztatom z całej Polski.</p></details>
-      <details><summary>Nie mam czasu. Ile pracy to wymaga ode mnie?</summary><p>Niewiele. Na początku kilka maili i nadanie nam dostępu do wizytówki, potem tylko akceptujesz nasze propozycje. Resztę robimy my, a Ty dalej robisz swoje w warsztacie.</p></details>
+      <details><summary>Czy pracujecie tylko z warsztatami samochodowymi?</summary><p>Nie. Pomagamy lokalnym firmom, których klienci szukają w Mapach Google: warsztatom, salonom fryzjerskim i kosmetycznym, gabinetom, restauracjom, firmom remontowym i innym usługom. Zaczęliśmy od warsztatów, dlatego na stronie są przykłady z tej branży.</p></details>
+      <details><summary>Czy działacie tylko w Radomiu?</summary><p>Nie. Wszystko załatwiamy przez internet i mailowo, więc możemy pomóc firmom z całej Polski.</p></details>
+      <details><summary>Nie mam czasu. Ile pracy to wymaga ode mnie?</summary><p>Niewiele. Na początku kilka maili i nadanie nam dostępu do wizytówki, potem tylko akceptujesz nasze propozycje. Resztę robimy my, a Ty dalej robisz swoje w firmie.</p></details>
       <details><summary>Czy musimy rozmawiać przez telefon?</summary><p>Nie. Wszystko załatwiamy mailowo. Piszesz, kiedy masz chwilę, a my odpisujemy konkretnie i na piśmie, więc zawsze możesz do tego wrócić.</p></details>
       <details><summary>Nie znam się na komputerach. Dam radę?</summary><p>Tak. Jedyne, co trzeba zrobić samemu, to dodać nas do wizytówki w Google. Wyślemy Ci prostą instrukcję krok po kroku, a jeśli coś nie wyjdzie, odpisz, to pomożemy.</p></details>
-      <details><summary>Dzwonią do mnie różne firmy od internetu. Czym się różnicie?</summary><p>Nie sprzedajemy reklam, nie wiążemy umową na lata i nie prosimy o hasła. Najpierw za darmo pokazujemy, co konkretnie jest do poprawy w Twoim warsztacie. Dopiero wtedy decydujesz, czy chcesz współpracować.</p></details>
+      <details><summary>Dzwonią do mnie różne firmy od internetu. Czym się różnicie?</summary><p>Nie sprzedajemy reklam, nie wiążemy umową na lata i nie prosimy o hasła. Najpierw za darmo pokazujemy, co konkretnie jest do poprawy w Twojej firmie. Dopiero wtedy decydujesz, czy chcesz współpracować.</p></details>
       <details><summary>Czy to na pewno da mi więcej klientów?</summary><p>Nie obiecujemy liczb, których nie kontrolujemy. Robimy rzeczy, które wpływają na decyzję klienta: ocenę, liczbę opinii, odpowiedzi i działający kontakt. Co miesiąc pokazujemy, jak zmieniają się wyświetlenia, telefony i kliknięcia w wizytówce.</p></details>
     </div>
   </div>
@@ -479,15 +483,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <section id="kontakt">
   <div class="wrap contact">
     <span class="eyebrow">Kontakt</span>
-    <h2>Zamów bezpłatną diagnozę swojego warsztatu</h2>
-    <p class="lead" style="margin:0 auto">Wypełnij krótki formularz. Sprawdzimy, jak Twój warsztat wygląda w Mapach Google, i odpiszemy z diagnozą na piśmie: co działa, a co odbiera Ci klientów. Przeczytasz ją, kiedy będziesz mieć chwilę.</p>
+    <h2>Zamów bezpłatną diagnozę swojej firmy</h2>
+    <p class="lead" style="margin:0 auto">Wypełnij krótki formularz. Sprawdzimy, jak Twoja firma wygląda w Mapach Google, i odpiszemy z diagnozą na piśmie: co działa, a co odbiera Ci klientów. Przeczytasz ją, kiedy będziesz mieć chwilę.</p>
 
     <form class="fbox" id="diagForm" novalidate>
       <h3>Bezpłatna diagnoza wizytówki Google</h3>
       <p class="fintro">3 pola i jedno kliknięcie. Zajmie to około minuty.</p>
       <div class="fld">
-        <label for="f-firma">Nazwa warsztatu</label>
-        <input id="f-firma" name="firma" type="text" required maxlength="150" autocomplete="organization" placeholder="np. Auto-Serwis Kowalski">
+        <label for="f-firma">Nazwa firmy</label>
+        <input id="f-firma" name="firma" type="text" required maxlength="150" autocomplete="organization" placeholder="np. Salon Fryzjerski Anna">
       </div>
       <div class="fld">
         <label for="f-gdzie">Miasto albo link do wizytówki w Mapach Google<span class="hint">Wystarczy samo miasto. Link przyspieszy sprawę, ale nie jest konieczny.</span></label>
@@ -495,7 +499,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       </div>
       <div class="fld">
         <label for="f-email">Twój e-mail<span class="hint">Na ten adres wyślemy diagnozę.</span></label>
-        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" placeholder="np. biuro@twojwarsztat.pl">
+        <input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email" placeholder="np. biuro@twojafirma.pl">
       </div>
       <div class="hp" aria-hidden="true"><label for="f-www">Zostaw to pole puste</label><input id="f-www" name="www" type="text" tabindex="-1" autocomplete="off"></div>
       <label class="agree" for="f-zgoda">
@@ -508,7 +512,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
     </form>
 
     <p class="orline">Wolisz napisać zwykły e-mail?</p>
-    <div><a class="mail" href="mailto:widoczniwmapach@gmail.com?subject=Bezp%C5%82atna%20diagnoza%20warsztatu&amp;body=Dzie%C5%84%20dobry%2C%0A%0Aprosz%C4%99%20o%20bezp%C5%82atn%C4%85%20diagnoz%C4%99%20warsztatu.%0A%0ANazwa%20warsztatu%3A%20%0AMiasto%3A%20%0A">widoczniwmapach@gmail.com</a></div>
+    <div><a class="mail" href="mailto:widoczniwmapach@gmail.com?subject=Bezp%C5%82atna%20diagnoza%20firmy&amp;body=Dzie%C5%84%20dobry%2C%0A%0Aprosz%C4%99%20o%20bezp%C5%82atn%C4%85%20diagnoz%C4%99%20mojej%20firmy.%0A%0ANazwa%20firmy%3A%20%0ABran%C5%BCa%3A%20%0AMiasto%3A%20%0A">widoczniwmapach@gmail.com</a></div>
     <button type="button" class="copy" id="copyMail">Skopiuj adres e-mail</button>
     <p class="small" style="margin-top:14px">Wysyłając wiadomość, przekazujesz nam dane potrzebne do odpowiedzi. Szczegóły w <a href="prywatnosc.html">informacji o danych i prywatności</a>.</p>
   </div>
@@ -536,10 +540,10 @@ var ZGODA_WERSJA='zgoda-v1-2026-12-03';
 var f=document.getElementById('diagForm');if(!f)return;
 var msg=document.getElementById('fMsg'),btn=document.getElementById('fSend');
 function say(t,cls,html){msg.className='fmsg '+cls;if(html)msg.innerHTML=t;else msg.textContent=t;msg.focus&&msg.setAttribute('tabindex','-1');}
-function mailto(d){var b='Dzień dobry,\n\nproszę o bezpłatną diagnozę wizytówki Google.\n\nNazwa warsztatu: '+d.firma+'\nMiasto / link do wizytówki: '+d.gdzie+'\nMój e-mail: '+d.email+'\n\nZgoda: '+document.getElementById('zgodaTxt').textContent+'\n';return 'mailto:widoczniwmapach@gmail.com?subject='+encodeURIComponent('Bezpłatna diagnoza: '+d.firma)+'&body='+encodeURIComponent(b);}
+function mailto(d){var b='Dzień dobry,\n\nproszę o bezpłatną diagnozę wizytówki Google.\n\nNazwa firmy: '+d.firma+'\nMiasto / link do wizytówki: '+d.gdzie+'\nMój e-mail: '+d.email+'\n\nZgoda: '+document.getElementById('zgodaTxt').textContent+'\n';return 'mailto:widoczniwmapach@gmail.com?subject='+encodeURIComponent('Bezpłatna diagnoza: '+d.firma)+'&body='+encodeURIComponent(b);}
 f.addEventListener('submit',function(e){e.preventDefault();
  var firma=f.firma.value.trim(),gdzie=f.gdzie.value.trim(),email=f.email.value.trim(),bad=null;
- if(!firma)bad=[f.firma,'Wpisz nazwę warsztatu.'];
+ if(!firma)bad=[f.firma,'Wpisz nazwę firmy.'];
  else if(!gdzie)bad=[f.gdzie,'Wpisz miasto albo wklej link do wizytówki.'];
  else if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))bad=[f.email,'Sprawdź adres e-mail, wygląda na niepełny.'];
  else if(!f.zgoda.checked)bad=[f.zgoda,'Zaznacz zgodę. Bez niej nie możemy wysłać Ci diagnozy, bo zawiera propozycję usług.'];
