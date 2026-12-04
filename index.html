@@ -535,7 +535,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <script>(function(){var b=document.getElementById('copyMail');if(!b)return;b.addEventListener('click',function(){var a='widoczniwmapach@gmail.com';function ok(){b.textContent='Skopiowano ✓';setTimeout(function(){b.textContent='Skopiuj adres e-mail'},2500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(a).then(ok,function(){prompt('Skopiuj adres:',a)})}else{prompt('Skopiuj adres:',a)}});})();</script>
 <script>(function(){
 /* Adres skryptu Google (Wdróż > Aplikacja internetowa), kończy się na /exec. Pusty = formularz otwiera pocztę z gotową wiadomością. */
-var ENDPOINT='';
+var ENDPOINT='https://script.google.com/macros/s/AKfycbxv4acaNB-Ehpt3iBND01nDJGFzK8gh46nuqLXeUfR1dyyBj9ssTAJUFIEhTV0TODHMVQ/exec';
 var ZGODA_WERSJA='zgoda-v1-2026-12-03';
 var f=document.getElementById('diagForm');if(!f)return;
 var msg=document.getElementById('fMsg'),btn=document.getElementById('fSend');
