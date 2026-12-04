@@ -95,7 +95,12 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
 .grid2{display:grid;gap:0 14px}
 @media (min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
 .err{color:var(--red);font-size:.92rem;margin-top:4px;display:none}
-.field.bad input{border-color:var(--red)}
+.field.bad input,.field.bad textarea{border-color:var(--red)}
+fieldset.car{border:0;padding:0;margin:4px 0 6px;min-width:0}
+fieldset.car legend{font-weight:800;color:var(--navy);font-size:1.1rem;padding:0;margin-bottom:2px}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 8px}
+.grid3{display:grid;gap:0 14px}
+@media (min-width:640px){.grid3{grid-template-columns:1fr 1fr 130px}}
 .field.bad .err{display:block}
 .rodo{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:6px}
 .rodo p{margin:0 0 .4em}
@@ -209,10 +214,19 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
           <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" required><div class="err">Wpisz numer telefonu (9 cyfr).</div></div>
         </div>
         <div class="grid2">
-          <div class="field"><label for="f-mail">E-mail <span class="opt-l">(nieobowiązkowo, przyjdzie potwierdzenie)</span></label><input id="f-mail" type="email" autocomplete="email"><div class="err">Sprawdź adres e-mail.</div></div>
-          <div class="field"><label for="f-car">Auto <span class="opt-l">(nieobowiązkowo)</span></label><input id="f-car" placeholder="np. Opel Astra 2012"></div>
+          <div class="field" style="grid-column:1/-1"><label for="f-mail">E-mail <span class="opt-l">(nieobowiązkowo, przyjdzie potwierdzenie)</span></label><input id="f-mail" type="email" autocomplete="email"><div class="err">Sprawdź adres e-mail.</div></div>
         </div>
-        <div class="field"><label for="f-msg">Co się dzieje? <span class="opt-l">(nieobowiązkowo)</span></label><textarea id="f-msg" rows="2" placeholder="np. stuka z przodu przy hamowaniu"></textarea></div>
+        <fieldset class="car">
+          <legend>Twoje auto</legend>
+          <p class="sub">Zacznij pisać, a podpowiemy. Jeśli czegoś nie ma na liście, po prostu wpisz.</p>
+          <div class="grid3">
+            <div class="field"><label for="f-make">Marka</label><input id="f-make" list="dl-make" autocomplete="off" placeholder="np. Opel" required><div class="err">Wpisz markę auta.</div></div>
+            <div class="field"><label for="f-model">Model</label><input id="f-model" list="dl-model" autocomplete="off" placeholder="np. Astra" required><div class="err">Wpisz model auta.</div></div>
+            <div class="field"><label for="f-year">Rocznik</label><input id="f-year" list="dl-year" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="np. 2012" required><div class="err">Wpisz rok, np. 2012.</div></div>
+          </div>
+          <datalist id="dl-make"></datalist><datalist id="dl-model"></datalist><datalist id="dl-year"></datalist>
+        </fieldset>
+        <div class="field"><label for="f-msg">Co się dzieje z autem?</label><p class="sub">Opisz w kilku zdaniach, co się dzieje z autem. Na przykład: kiedy to słychać, od kiedy, czy świeci jakaś kontrolka.</p><textarea id="f-msg" rows="4" placeholder="np. Od tygodnia stuka z przodu przy hamowaniu. Najgłośniej rano, na zimnym aucie. Kontrolki się nie świecą." required></textarea><div class="err">Napisz kilka słów o tym, co się dzieje z autem.</div></div>
         <div class="rodo">
           <p><b>Twoje dane:</b> administratorem jest Auto Naprawa Przykładowa. Używamy ich tylko do umówienia i obsługi tej wizyty (art. 6 ust. 1 lit. b RODO). Kasujemy je po wizycie, chyba że przepisy każą przechowywać dłużej.</p>
           <p>Możesz poprosić o wgląd, poprawienie lub usunięcie danych i złożyć skargę do Prezesa UODO. Pełna informacja: <a href="#" onclick="return false">Polityka prywatności</a> (w przykładzie link nie działa).</p>
@@ -276,6 +290,7 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
 <p class="foot wrap">Strona pokazowa przygotowana przez <a href="https://widoczniwmapach.github.io/">Widoczni w Mapach</a>. Warsztat, mechanicy, opinie i terminy są wymyślone.</p>
 
 <script>
+var CARS={"Alfa Romeo":["33","145","146","147","155","156","159","164","166","4C","Brera","Giulia","Giulietta","GT","GTV","MiTo","Spider","Stelvio","Tonale","Junior"],"Audi":["80","90","100","200","A1","A2","A3","A4","A4 Allroad","A5","A6","A6 Allroad","A7","A8","Q2","Q3","Q4 e-tron","Q5","Q7","Q8","e-tron","e-tron GT","R8","RS3","RS4","RS6","S3","S4","S5","S6","TT"],"BMW":["Seria 1","Seria 2","Seria 2 Active Tourer","Seria 2 Gran Coupe","Seria 3","Seria 3 GT","Seria 4","Seria 5","Seria 5 GT","Seria 6","Seria 7","Seria 8","X1","X2","X3","X4","X5","X6","X7","Z3","Z4","i3","i4","i5","i7","iX","iX1","iX3","M2","M3","M4","M5"],"BYD":["Atto 2","Atto 3","Dolphin","Dolphin Surf","Han","Seal","Seal U","Sealion 7","Tang"],"Cadillac":["ATS","CTS","Escalade","SRX","XT5"],"Chevrolet":["Aveo","Camaro","Captiva","Corvette","Cruze","Epica","Kalos","Lacetti","Matiz","Nubira","Orlando","Spark","Tacuma","Trax"],"Chrysler":["300C","Grand Voyager","PT Cruiser","Sebring","Voyager"],"Citroën":["AX","Berlingo","BX","C-Crosser","C-Elysee","C1","C2","C3","C3 Aircross","C3 Picasso","C4","C4 Aircross","C4 Cactus","C4 Picasso","C4 Grand Picasso","C4 SpaceTourer","C4 X","C5","C5 Aircross","C5 X","C6","C8","DS3","DS4","DS5","Jumper","Jumpy","Nemo","Saxo","SpaceTourer","Xantia","Xsara","Xsara Picasso","ZX","e-C3"],"Cupra":["Ateca","Born","Formentor","Leon","Tavascan","Terramar"],"Dacia":["Dokker","Duster","Jogger","Lodgy","Logan","Logan MCV","Sandero","Sandero Stepway","Spring","Bigster"],"Daewoo":["Espero","Kalos","Lanos","Leganza","Matiz","Nexia","Nubira","Tacuma","Tico"],"Daihatsu":["Charade","Cuore","Materia","Sirion","Terios","YRV"],"Dodge":["Avenger","Caliber","Challenger","Charger","Durango","Journey","Nitro","RAM"],"DS":["DS 3","DS 3 Crossback","DS 4","DS 5","DS 7","DS 9"],"Fiat":["126p","500","500L","500X","600","Bravo","Brava","Cinquecento","Croma","Doblo","Ducato","Fiorino","Freemont","Grande Punto","Idea","Linea","Marea","Multipla","Palio","Panda","Punto","Punto Evo","Qubo","Scudo","Sedici","Seicento","Siena","Stilo","Talento","Tipo","Ulysse","Uno"],"Ford":["B-Max","C-Max","Grand C-Max","EcoSport","Edge","Escort","Explorer","Fiesta","Focus","Fusion","Galaxy","Ka","Ka+","Kuga","Mondeo","Mustang","Mustang Mach-E","Puma","Ranger","S-Max","Sierra","Tourneo Connect","Tourneo Courier","Tourneo Custom","Transit","Transit Connect","Transit Custom","Transit Courier"],"FSO / Polonez":["Polonez","Polonez Caro","Polonez Atu","Polonez Truck","Lanos (FSO)"],"Honda":["Accord","City","Civic","CR-V","CR-Z","e","FR-V","HR-V","Insight","Jazz","Legend","Prelude","ZR-V"],"Hyundai":["Accent","Atos","Bayon","Coupe","Elantra","Getz","i10","i20","i30","i40","Ioniq","Ioniq 5","Ioniq 6","ix20","ix35","Kona","Matrix","Santa Fe","Sonata","Terracan","Trajet","Tucson","H-1","H350"],"Infiniti":["EX","FX","G","Q30","Q50","Q70","QX50","QX70"],"Isuzu":["D-Max","Trooper"],"Iveco":["Daily"],"Jaguar":["E-Pace","F-Pace","F-Type","I-Pace","S-Type","X-Type","XE","XF","XJ","XK"],"Jeep":["Avenger","Cherokee","Commander","Compass","Grand Cherokee","Patriot","Renegade","Wrangler"],"Kia":["Carens","Carnival","Ceed","Ceed SW","ProCeed","Cerato","EV3","EV6","EV9","Magentis","Niro","Opirus","Picanto","Rio","Sorento","Soul","Sportage","Stinger","Stonic","Venga","XCeed"],"Lada":["Niva","Samara","Kalina","Priora","Granta","Vesta","2107"],"Lancia":["Delta","Lybra","Musa","Thesis","Ypsilon"],"Land Rover":["Defender","Discovery","Discovery Sport","Freelander","Range Rover","Range Rover Evoque","Range Rover Sport","Range Rover Velar"],"Lexus":["CT","ES","GS","IS","LS","LBX","NX","RC","RX","UX"],"Mazda":["2","3","5","6","121","323","626","CX-3","CX-30","CX-5","CX-60","CX-7","CX-80","CX-9","MX-30","MX-5","Premacy","RX-8","Tribute"],"Mercedes-Benz":["A","B","C","CL","CLA","CLC","CLK","CLS","E","G","GL","GLA","GLB","GLC","GLE","GLK","GLS","ML","R","S","SL","SLK","SLC","Citan","Sprinter","Vaneo","Viano","Vito","V","EQA","EQB","EQC","EQE","EQS","190","W124"],"MG":["3","4","5","HS","MG4","MG5","ZS","Marvel R","Cyberster"],"MINI":["Cooper","One","Clubman","Countryman","Paceman","Coupe","Cabrio","Aceman"],"Mitsubishi":["ASX","Carisma","Colt","Eclipse Cross","Galant","Grandis","L200","Lancer","Outlander","Pajero","Pajero Sport","Space Star"],"Nissan":["Almera","Almera Tino","Juke","Leaf","Micra","Murano","Navara","Note","Pathfinder","Patrol","Primera","Pulsar","Qashqai","Qashqai+2","Sunny","Terrano","X-Trail","Ariya","NV200","Primastar"],"Omoda / Jaecoo":["Omoda 5","Omoda 9","Jaecoo 5","Jaecoo 7"],"Opel":["Adam","Agila","Antara","Ascona","Astra","Calibra","Cascada","Combo","Corsa","Crossland","Crossland X","Frontera","Grandland","Grandland X","Insignia","Karl","Kadett","Meriva","Mokka","Mokka X","Movano","Omega","Signum","Tigra","Vectra","Vivaro","Zafira","Zafira Life"],"Peugeot":["106","107","108","205","206","206+","207","208","301","306","307","308","309","405","406","407","508","605","607","806","807","1007","2008","3008","4007","4008","5008","Bipper","Boxer","Expert","Partner","Rifter","Traveller","RCZ"],"Porsche":["911","Boxster","Cayenne","Cayman","Macan","Panamera","Taycan"],"Renault":["Arkana","Austral","Captur","Clio","Espace","Fluence","Grand Scenic","Kadjar","Kangoo","Koleos","Laguna","Latitude","Master","Megane","Modus","Rafale","Scenic","Symbol","Talisman","Thalia","Trafic","Twingo","Vel Satis","Zoe","5 E-Tech"],"Rover":["25","45","75","200","400","600","Streetwise"],"Saab":["9-3","9-5","900","9000"],"Seat":["Alhambra","Altea","Altea XL","Arona","Arosa","Ateca","Cordoba","Exeo","Ibiza","Leon","Mii","Tarraco","Toledo"],"Škoda":["Citigo","Enyaq","Elroq","Fabia","Favorit","Felicia","Kamiq","Karoq","Kodiaq","Octavia","Rapid","Roomster","Scala","Superb","Yeti"],"Smart":["ForFour","ForTwo","#1","#3"],"SsangYong":["Korando","Kyron","Musso","Rexton","Rodius","Tivoli","Torres","XLV"],"Subaru":["BRZ","Forester","Impreza","Justy","Legacy","Outback","Solterra","Tribeca","WRX","XV","Crosstrek"],"Suzuki":["Alto","Baleno","Celerio","Grand Vitara","Ignis","Jimny","Kizashi","Liana","S-Cross","Splash","Swift","SX4","SX4 S-Cross","Vitara","Wagon R+","Swace","Across"],"Tesla":["Model 3","Model S","Model X","Model Y"],"Toyota":["Auris","Avensis","Avensis Verso","Aygo","Aygo X","bZ4X","C-HR","Camry","Carina","Celica","Corolla","Corolla Cross","Corolla Verso","GR86","GT86","Highlander","Hilux","iQ","Land Cruiser","Mirai","Prius","Prius+","Proace","Proace City","RAV4","Supra","Urban Cruiser","Verso","Verso-S","Yaris","Yaris Cross"],"Volkswagen":["Amarok","Arteon","Beetle","Bora","Caddy","Caravelle","CC","Crafter","Eos","Fox","Golf","Golf Plus","Golf Sportsvan","ID.3","ID.4","ID.5","ID.7","ID. Buzz","Jetta","Lupo","Multivan","New Beetle","Passat","Passat CC","Phaeton","Polo","Scirocco","Sharan","T-Cross","T-Roc","Taigo","Tiguan","Tiguan Allspace","Touareg","Touran","Transporter","up!","Vento"],"Volvo":["C30","C40","C70","EX30","EX90","S40","S60","S70","S80","S90","V40","V50","V60","V70","V90","XC40","XC60","XC70","XC90","850","940"]};
 (function(){
   var SERVICES=[
     {id:"przeglad",n:"Przegląd / serwis",s:"olej, filtry, sprawdzenie auta",i:"P"},
@@ -366,18 +381,32 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
   $("#next").onclick=function(){go(st.step+1)};
   $$("[data-back]").forEach(function(b){b.onclick=function(){go(st.step-1)}});
 
+
+  // podpowiedzi aut: marka -> model -> rocznik
+  function fill(id,arr){$(id).innerHTML=arr.map(function(v){return '<option value="'+esc(v)+'">'}).join("")}
+  var MAKES=Object.keys(CARS).sort(function(a,b){return a.localeCompare(b,"pl")});
+  fill("#dl-make",MAKES);
+  (function(){var y=[],n=new Date().getFullYear()+1;for(;n>=1970;n--)y.push(String(n));fill("#dl-year",y)})();
+  function findMake(v){v=v.trim().toLowerCase();for(var i=0;i<MAKES.length;i++){var m=MAKES[i].toLowerCase();if(m===v||m.split(" / ").indexOf(v)>=0)return MAKES[i]}return null}
+  function onMake(){var mk=findMake($("#f-make").value);fill("#dl-model",mk?CARS[mk].slice().sort(function(a,b){return a.localeCompare(b,"pl",{numeric:true})}):[])}
+  $("#f-make").addEventListener("input",onMake);$("#f-make").addEventListener("change",onMake);
+  $("#f-year").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4)});
+  $$("#form input,#form textarea").forEach(function(i){i.addEventListener("input",function(){var f=i.closest(".field");if(f)f.classList.remove("bad")})});
   $("#form").onsubmit=function(e){
     e.preventDefault();var ok=true;
-    function chk(id,good){var f=$(id).parentNode;f.classList.toggle("bad",!good);if(!good&&ok){ok=false;$(id).focus()}}
+    function chk(id,good){var f=$(id).closest(".field");f.classList.toggle("bad",!good);if(!good&&ok){ok=false;$(id).focus()}}
     var name=$("#f-name").value.trim(),tel=$("#f-tel").value.replace(/[\s-]/g,""),mail=$("#f-mail").value.trim();
+    var make=findMake($("#f-make").value)||$("#f-make").value.trim(),model=$("#f-model").value.trim(),year=$("#f-year").value.trim(),msg=$("#f-msg").value.trim();
+    var maxY=new Date().getFullYear()+1;
     chk("#f-name",name.length>1);chk("#f-tel",/^(\+?48)?\d{9}$/.test(tel));chk("#f-mail",!mail||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail));
+    chk("#f-make",make.length>0);chk("#f-model",model.length>0);chk("#f-year",/^\d{4}$/.test(year)&&+year>=1940&&+year<=maxY);chk("#f-msg",msg.length>=10);
     if(!ok)return;
     var free=freeFor(st.day,st.hour);var m=free[0];
-    booked={dayKey:key(st.day),day:st.day,hour:st.hour,mech:m.id,svc:st.svc,name:name,car:$("#f-car").value.trim()};
+    booked={dayKey:key(st.day),day:st.day,hour:st.hour,mech:m.id,svc:st.svc,name:name,car:make+" "+model+" ("+year+")",msg:msg};
     $("#sum5").innerHTML=summary(m.n+(st.mech==="any"?" (przydzielony automatycznie)":""));
     st.step=5;render();renderOwner();
   };
-  $("#again").onclick=function(){st={step:1,svc:null,mech:null,day:null,hour:null};$("#form").reset();render()};
+  $("#again").onclick=function(){st={step:1,svc:null,mech:null,day:null,hour:null};$("#form").reset();fill("#dl-model",[]);$$(".field.bad").forEach(function(f){f.classList.remove("bad")});render()};
   $("#see-owner").onclick=function(){tab("w")};
 
   // widok właściciela
@@ -406,7 +435,7 @@ input:focus,textarea:focus{border-color:var(--green);outline:none}
     var n=$("#notifs");
     if(booked){
       var mn=mechName(booked.mech);
-      n.innerHTML='<div class="notif"><div class="app"><i></i>Kalendarz · teraz</div><b>Nowa wizyta: '+esc(svcName(booked.svc))+'</b>'+esc(fmtDay(booked.day))+', '+hh(booked.hour)+' · '+esc(mn)+'<br>'+esc(booked.name)+(booked.car?", "+esc(booked.car):"")+'</div>'+
+      n.innerHTML='<div class="notif"><div class="app"><i></i>Kalendarz · teraz</div><b>Nowa wizyta: '+esc(svcName(booked.svc))+'</b>'+esc(fmtDay(booked.day))+', '+hh(booked.hour)+' · '+esc(mn)+'<br>'+esc(booked.name)+(booked.car?", "+esc(booked.car):"")+'<br><i>„'+esc(booked.msg.length>90?booked.msg.slice(0,88)+"…":booked.msg)+'”</i></div>'+
         '<div class="notif"><div class="app"><i class="sms"></i>SMS do klienta · dzień przed wizytą</div><b>Przypomnienie dla klienta</b>Auto Naprawa Przykładowa: przypominamy o wizycie '+DOW[booked.day.getDay()]+' '+hh(booked.hour)+'. Do zobaczenia!<br><span class="paid">opcja dodatkowa, płatna</span></div>';
     }else{
       n.innerHTML='<div class="notif"><div class="app"><i></i>Kalendarz · przykład</div><b>Tu pojawi się nowa wizyta</b>Zarezerwuj termin w „Widoku klienta”, a zobaczysz powiadomienie i wpis w kalendarzu.</div>';
