@@ -62,16 +62,30 @@ button{font:inherit;cursor:pointer}
 .opt b{display:block;color:var(--navy)}
 .opt span.s{color:var(--muted);font-size:.92rem}
 
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 8px;scroll-snap-type:x mandatory}
-.day{flex:0 0 78px;scroll-snap-align:start;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;color:var(--navy);min-height:72px}
-.day b{display:block;font-size:1.35rem;line-height:1.1}
-.day small{display:block;font-size:.8rem;color:var(--muted)}
-.day[aria-pressed="true"]{border-color:var(--green);background:var(--green-l)}
-.day:disabled{opacity:.45;cursor:not-allowed}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font-weight:700;color:var(--navy);min-height:50px}
-.slot[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:#fff}
-.slot:disabled{background:var(--soft);color:#9aa7b4;text-decoration:line-through;cursor:not-allowed}
+.month{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:18px;max-width:460px}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mhead b{color:var(--navy);font-size:1.1rem;text-transform:capitalize}
+.mnav{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);font-size:1.3rem;font-weight:700}
+.mnav:disabled{opacity:.35;cursor:not-allowed}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.mgrid .dn{font-size:.78rem;color:var(--muted);font-weight:700;padding:2px 0}
+.md{aspect-ratio:1/1;min-height:40px;border-radius:10px;border:2px solid transparent;background:var(--green-l);color:var(--navy);font-weight:700;font-size:1rem;padding:0}
+.md:hover{border-color:var(--green)}
+.md[aria-pressed="true"]{background:var(--green);color:#fff}
+.md:disabled{background:transparent;color:#b3bec9;font-weight:400;cursor:not-allowed;border-color:transparent}
+.md.blank{visibility:hidden}
+.mleg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:8px}
+.mleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.dayplan h3{font-size:1.1rem;margin:0 0 8px}
+.tl{border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.tr{display:grid;grid-template-columns:112px 1fr;border-top:1px solid var(--line);min-height:56px}
+.tr:first-child{border-top:0}
+.tt{padding:8px 10px;font-weight:700;color:var(--navy);font-size:.95rem;background:var(--soft);display:flex;align-items:center}
+.tb{padding:5px}
+.busyb{height:100%;min-height:44px;border-radius:9px;background:repeating-linear-gradient(135deg,#e9edf1 0 10px,#dfe5eb 10px 20px);color:#6b7785;display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:.92rem}
+.freeb{width:100%;height:100%;min-height:44px;border-radius:9px;border:2px dashed #8fd1a6;background:#fff;color:var(--green-d);font-weight:700;text-align:left;padding:0 12px}
+.freeb:hover{background:var(--green-l)}
+.freeb[aria-pressed="true"]{background:var(--green);border:2px solid var(--green);color:#fff}
 .empty{color:var(--muted);background:var(--soft);border-radius:10px;padding:14px}
 
 .nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
@@ -199,9 +213,9 @@ fieldset.car legend{font-weight:800;color:var(--navy);font-size:1.1rem;padding:0
       <!-- krok 3 -->
       <div data-step="3" hidden>
         <h2 class="step-title">Kiedy?</h2>
-        <p class="hint">Krok 3 z 4. Wybierz dzień, potem godzinę. Widać tylko wolne terminy.</p>
-        <div class="days" id="days" aria-label="Dni"></div>
-        <div id="slots" class="slots" aria-live="polite"></div>
+        <p class="hint">Krok 3 z 4. Wybierz dzień w kalendarzu. Potem zobaczysz plan dnia: szare godziny są zajęte, zielone są wolne.</p>
+        <div class="month" id="month"></div>
+        <div class="dayplan" id="slots" aria-live="polite"></div>
       </div>
 
       <!-- krok 4 -->
@@ -320,7 +334,7 @@ var CARS={"Alfa Romeo":["145","146","147","155","156","156 Sportwagon","159","15
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
   // dni: najbliższe 12 dni (bez niedziel)
-  var days=[];(function(){var d=new Date();d.setHours(0,0,0,0);for(var i=1;days.length<12;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)days.push(x)}})();
+  var days=[];(function(){var d=new Date();d.setHours(0,0,0,0);for(var i=1;i<=62;i++){var x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)days.push(x)}})();
   function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
   function hours(d){var h=[],end=d.getDay()===6?12:16;for(var x=8;x<=end;x++)h.push(x);return h}
   // stałe "zajęte" terminy, takie same przy każdym wejściu w danym dniu
@@ -343,27 +357,37 @@ var CARS={"Alfa Romeo":["145","146","147","155","156","156 Sportwagon","159","15
     var m=$("#mechs");m.innerHTML="";opt(m,{id:"any",n:"Obojętnie",s:"pierwszy wolny mechanik",i:"★"},"mech",st.mech);
     MECHS.forEach(function(o){opt(m,o,"mech",st.mech)});
   }
+  var MONN=["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+  var first=days[0],last=days[days.length-1];
+  st.mon=new Date(first.getFullYear(),first.getMonth(),1);
+  function dayFree(d){return hours(d).some(function(h){return freeFor(d,h).length})}
+  function inRange(d){return d>=first&&d<=last&&d.getDay()!==0}
   function renderDays(){
-    var el=$("#days");el.innerHTML="";
-    days.forEach(function(d){
-      var any=hours(d).some(function(h){return freeFor(d,h).length});
-      var b=document.createElement("button");b.type="button";b.className="day";b.disabled=!any;
-      b.setAttribute("aria-pressed",st.day&&key(st.day)===key(d)?"true":"false");
-      b.setAttribute("aria-label",fmtDay(d)+(any?"":" – brak wolnych terminów"));
-      b.innerHTML='<small>'+DOW[d.getDay()]+'</small><b>'+d.getDate()+'</b><small>'+MON[d.getMonth()].slice(0,3)+'</small>';
-      b.onclick=function(){st.day=d;st.hour=null;render()};
-      el.appendChild(b);
+    var el=$("#month"),m=st.mon,y=m.getFullYear(),mo=m.getMonth();
+    var prevOk=new Date(y,mo,0)>=first,nextOk=new Date(y,mo+1,1)<=last;
+    var h='<div class="mhead"><button type="button" class="mnav" id="mprev" aria-label="Poprzedni miesiąc"'+(prevOk?'':' disabled')+'>‹</button><b>'+MONN[mo]+' '+y+'</b><button type="button" class="mnav" id="mnext" aria-label="Następny miesiąc"'+(nextOk?'':' disabled')+'>›</button></div><div class="mgrid">';
+    ["pn","wt","śr","cz","pt","sb","nd"].forEach(function(n){h+='<div class="dn">'+n+'</div>'});
+    var lead=(new Date(y,mo,1).getDay()+6)%7;for(var i=0;i<lead;i++)h+='<span class="md blank"></span>';
+    var dim=new Date(y,mo+1,0).getDate();
+    for(var dd=1;dd<=dim;dd++){
+      var d=new Date(y,mo,dd),ok=inRange(d)&&dayFree(d),sel=st.day&&key(st.day)===key(d);
+      var why=!inRange(d)?(d.getDay()===0?"nieczynne":"niedostępny"):(ok?"są wolne godziny":"wszystko zajęte");
+      h+='<button type="button" class="md" data-d="'+dd+'" aria-pressed="'+(sel?"true":"false")+'" aria-label="'+fmtDay(d)+', '+why+'"'+(ok?'':' disabled')+'>'+dd+'</button>';
+    }
+    h+='</div><div class="mleg"><span style="--c:var(--green-l)">są wolne godziny</span><span style="--c:#e3e8ee">brak terminów lub nieczynne</span></div>';
+    el.innerHTML=h;
+    $$(".md[data-d]",el).forEach(function(b){b.onclick=function(){st.day=new Date(y,mo,+b.getAttribute("data-d"));st.hour=null;render();var t=$("#slots");if(t.getBoundingClientRect().top>window.innerHeight-160)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+    if(prevOk)$("#mprev").onclick=function(){st.mon=new Date(y,mo-1,1);render()};
+    if(nextOk)$("#mnext").onclick=function(){st.mon=new Date(y,mo+1,1);render()};
+    var sl=$("#slots");
+    if(!st.day){sl.innerHTML='<div class="empty">Kliknij dzień w kalendarzu, żeby zobaczyć wolne i zajęte godziny.</div>';return}
+    var t='<h3>Plan dnia: '+esc(fmtDay(st.day))+'</h3><div class="tl">';
+    hours(st.day).forEach(function(hr){
+      var free=freeFor(st.day,hr).length>0,lab=hh(hr)+"–"+hh(hr+1);
+      t+='<div class="tr"><div class="tt">'+lab+'</div><div class="tb">'+(free?'<button type="button" class="freeb" data-h="'+hr+'" aria-pressed="'+(st.hour===hr?"true":"false")+'">'+(st.hour===hr?'✓ Wybrane: '+hh(hr):'Wolne – wybierz')+'</button>':'<div class="busyb">Zajęte</div>')+'</div></div>';
     });
-    var sl=$("#slots");sl.innerHTML="";
-    if(!st.day){sl.innerHTML='<div class="empty" style="grid-column:1/-1">Najpierw wybierz dzień.</div>';return}
-    hours(st.day).forEach(function(h){
-      var free=freeFor(st.day,h).length>0;
-      var b=document.createElement("button");b.type="button";b.className="slot";b.textContent=hh(h);b.disabled=!free;
-      b.setAttribute("aria-pressed",st.hour===h?"true":"false");
-      if(!free)b.setAttribute("aria-label",hh(h)+" zajęte");
-      b.onclick=function(){st.hour=h;render()};
-      sl.appendChild(b);
-    });
+    sl.innerHTML=t+'</div>';
+    $$(".freeb",sl).forEach(function(b){b.onclick=function(){st.hour=+b.getAttribute("data-h");render()}});
   }
   function mechName(id){if(!id||id==="any")return"Obojętnie";return MECHS.filter(function(m){return m.id===id})[0].n}
   function svcName(id){return SERVICES.filter(function(s){return s.id===id})[0].n}
@@ -411,7 +435,7 @@ var CARS={"Alfa Romeo":["145","146","147","155","156","156 Sportwagon","159","15
     $("#sum5").innerHTML=summary(m.n+(st.mech==="any"?" (przydzielony automatycznie)":""));
     st.step=5;render();renderOwner();
   };
-  $("#again").onclick=function(){st={step:1,svc:null,mech:null,day:null,hour:null};$("#form").reset();fill("#dl-model",[]);$$(".field.bad").forEach(function(f){f.classList.remove("bad")});render()};
+  $("#again").onclick=function(){st={step:1,svc:null,mech:null,day:null,hour:null,mon:new Date(first.getFullYear(),first.getMonth(),1)};$("#form").reset();fill("#dl-model",[]);$$(".field.bad").forEach(function(f){f.classList.remove("bad")});render()};
   $("#see-owner").onclick=function(){tab("w")};
 
   // widok właściciela
