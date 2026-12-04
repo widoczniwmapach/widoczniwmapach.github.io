@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przykład: zgłoszenie naprawy auta</title>
+<meta name="description" content="Strona pokazowa Widoczni w Mapach: zgłoszenie naprawy auta. Firma i dane są wymyślone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C20 4 11 13 11 25c0 16 21 35 21 35s21-19 21-35C53 13 44 4 32 4z' fill='%2316a34a'/%3E%3Cpath d='M32 14l3.5 7.2 7.9 1.1-5.7 5.6 1.3 7.9L32 32.1l-7 3.7 1.3-7.9-5.7-5.6 7.9-1.1z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../silnik.css">
+</head>
+<body>
+<noscript>Ta strona pokazowa potrzebuje włączonego JavaScriptu.</noscript>
+<script>window.DEMO={"mode": "zgloszenie", "title": "Przykład: zgłoszenie naprawy auta", "tag": "Przykładowy warsztat", "name": "Auto Naprawa Przykładowa", "rating": "4,6", "reviews": "104 opinie", "hours": {"1": [8, 17], "2": [8, 17], "3": [8, 17], "4": [8, 17], "5": [8, 17], "6": [8, 13]}, "q1": "Co trzeba zrobić?", "svcLabel": "Sprawa", "services": [{"n": "Usterka", "s": "coś stuka, cieknie, świeci kontrolka", "i": "U"}, {"n": "Diagnostyka", "s": "nie wiem, co jest nie tak", "i": "D"}, {"n": "Przegląd okresowy", "s": "olej, filtry, sprawdzenie", "i": "P"}, {"n": "Hamulce lub zawieszenie", "s": "piszczy, stuka, ściąga", "i": "H"}, {"n": "Klimatyzacja", "s": "nie chłodzi, brzydko pachnie", "i": "K"}, {"n": "Coś innego", "s": "opiszesz w następnym kroku", "i": "?"}], "detailsTitle": "Twoje auto i usterka", "details": [{"type": "cars"}, {"type": "textarea", "id": "msg", "label": "Co się dzieje z autem?", "req": true, "min": 10, "sub": "Opisz w kilku zdaniach, co się dzieje z autem. Na przykład: kiedy to słychać, od kiedy, czy świeci jakaś kontrolka.", "ph": "np. Od tygodnia stuka z przodu przy hamowaniu. Najgłośniej rano, na zimnym aucie. Kontrolki się nie świecą.", "err": "Napisz kilka słów o tym, co się dzieje z autem."}, {"type": "select", "id": "jezdzi", "label": "Czy auto jeździ?", "req": true, "opts": ["Tak", "Tak, ale boję się nim jeździć", "Nie, potrzebna laweta"]}, {"type": "file", "id": "foto", "label": "Zdjęcia", "sub": "Np. kontrolki na desce albo miejsca, z którego cieknie."}], "dayTitle": "Kiedy możesz przywieźć auto?", "dayHint": "Wybierz dzień, który Ci pasuje. Godzinę ustalimy, gdy oddzwonimy.", "whoN": "warsztat", "whoG": "warsztatu", "contactHint": "Oddzwonimy na ten numer.", "doneText": "Dziękujemy. Oddzwonimy w ciągu jednego dnia roboczego i ustalimy termin.", "notifFields": ["msg", "jezdzi"], "inbox": [["Krzysztof", "dziś, 7:42", "Klimatyzacja", "Skoda Octavia (2015). Nie chłodzi od tygodnia.", "Pasuje: wtorek, rano"], ["Ewa", "wczoraj, 21:10", "Usterka", "Toyota Yaris (2011). Świeci kontrolka silnika.", "Pasuje: obojętnie"]], "listUrl": "../lista/"};</script>
+<script src="../auta.js"></script>
+<script src="../silnik.js"></script>
+</body>
+</html>
