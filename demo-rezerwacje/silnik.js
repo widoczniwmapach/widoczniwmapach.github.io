@@ -23,7 +23,7 @@
   function openOf(d){var h=C.hours[d.getDay()];return h?[h[0]*60,h[1]*60]:null}
 
   var STAFF=(C.staff||[]).map(function(s,i){return {id:"s"+i,n:s.n,s:s.s,c:COLORS[i%COLORS.length]}});
-  var SERV=C.services.map(function(s,i){return {id:"u"+i,n:s.n,s:s.s,min:s.min||STEP,i:s.i||s.n.charAt(0)}});
+  var SERV=C.services.map(function(s,i){return {id:"u"+i,n:s.n,s:s.s,p:s.p||"",min:s.min||STEP,i:s.i||s.n.charAt(0)}});
   var ONE=STAFF.length<=1,AUTO=!ONE&&!!C.autoStaff,HIDE=ONE||AUTO;
   var NSTEPS=CAL?(HIDE?3:4):4;
 
@@ -85,6 +85,11 @@
     if(f.type==="file")return '<div class="field"><label for="f-'+f.id+'">'+esc(f.label)+' <span class="opt-l">(nieobowiązkowo)</span></label>'+sub+'<input id="f-'+f.id+'" type="file" accept="image/*" multiple><p class="sub" style="margin-top:4px">W przykładzie zdjęcia nigdzie się nie wysyłają.</p></div>';
     return '<div class="field"><label for="f-'+f.id+'">'+esc(f.label)+opt+'</label>'+sub+'<input id="f-'+f.id+'" placeholder="'+esc(f.ph||"")+'" autocomplete="off"'+req+'><div class="err">'+esc(f.err||"Uzupełnij to pole.")+'</div></div>';
   }
+  function priceNote(){
+    var ps=SERV.map(function(x){return x.p}).filter(Boolean);if(!ps.length)return "";
+    var t=C.priceNote||(CAL?(ps.some(function(x){return /^od |wycena/.test(x)})?"Cena „od” zależy od zakresu usługi. Dokładną kwotę poznasz na miejscu.":"Ceny za całą usługę, bez ukrytych dopłat."):"Ceny orientacyjne. Dokładną kwotę podamy po zapoznaniu się ze zgłoszeniem.");
+    return '<p class="sub" style="margin-top:10px">'+esc(t)+'</p>';
+  }
   function stepNo(n){return "Krok "+n+" z "+NSTEPS+". "}
   function build(){
     document.title=C.title;
@@ -102,7 +107,7 @@
 '<button class="tab" role="tab" id="tab-k" aria-selected="true" aria-controls="view-k">Widok klienta<small>'+esc(CAL?"Tak klient rezerwuje wizytę":"Tak klient zostawia zgłoszenie")+'</small></button>'+
 '<button class="tab" role="tab" id="tab-w" aria-selected="false" aria-controls="view-w">Widok właściciela<small>Tak to widzisz na telefonie</small></button></div>'+
 '<section id="view-k" role="tabpanel" aria-labelledby="tab-k"><div class="card"><ol class="steps" aria-hidden="true">'+new Array(NSTEPS+1).join("<li></li>")+'</ol>'+
-'<div data-step="1"><h2 class="step-title">'+esc(C.h1||(CAL?"Zarezerwuj wizytę":"Zostaw zgłoszenie"))+'</h2><p class="hint">'+stepNo(1)+esc(C.q1)+'</p><div class="opts two" id="services"></div></div>'+
+'<div data-step="1"><h2 class="step-title">'+esc(C.h1||(CAL?"Zarezerwuj wizytę":"Zostaw zgłoszenie"))+'</h2><p class="hint">'+stepNo(1)+esc(C.q1)+'</p><div class="opts two" id="services"></div>'+priceNote()+'</div>'+
 staffStep+detailsStep+dayStep+
 '<form data-step="'+sForm+'" hidden id="form" novalidate><h2 class="step-title">Twoje dane</h2><p class="hint">'+stepNo(sForm)+esc(C.contactHint||("Tylko tyle, żeby "+C.whoN+" mógł się z Tobą skontaktować."))+'</p><div class="summary" id="sum4"></div>'+
 '<div class="grid2"><div class="field"><label for="f-name">Imię</label><input id="f-name" autocomplete="given-name" required><div class="err">Wpisz imię.</div></div>'+
@@ -130,13 +135,13 @@ contactFields+
   /* ---------- kroki ---------- */
   function opt(el,o,cur,onpick){
     var b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-pressed",cur===o.id?"true":"false");
-    b.innerHTML='<span class="ic"'+(o.c?' style="background:'+o.c+'"':'')+'>'+esc(o.i||o.n.charAt(0))+'</span><span><b>'+esc(o.n)+'</b><span class="s">'+esc(o.s||"")+'</span></span>';
+    b.innerHTML='<span class="ic"'+(o.c?' style="background:'+o.c+'"':'')+'>'+esc(o.i||o.n.charAt(0))+'</span><span><b>'+esc(o.n)+'</b><span class="s">'+esc(o.s||"")+'</span></span>'+(o.p?'<span class="pr">'+(/\d/.test(o.p)?esc(o.p).replace(/ /g,"&nbsp;"):esc(o.p))+'</span>':'');
     b.onclick=function(){onpick(o.id);render();setTimeout(function(){go(st.step+1)},180)};
     el.appendChild(b);
   }
   function renderOpts(){
     var s=$("#services");s.innerHTML="";
-    SERV.forEach(function(o){opt(s,{id:o.id,n:o.n,s:(CAL?dur(o.min)+(o.s?" · "+o.s:""):o.s),i:o.i},st.svc,function(id){if(st.svc!==id){st.svc=id;st.t=null}})});
+    SERV.forEach(function(o){opt(s,{id:o.id,n:o.n,s:(CAL?dur(o.min)+(o.s?" · "+o.s:""):o.s),i:o.i,p:o.p},st.svc,function(id){if(st.svc!==id){st.svc=id;st.t=null}})});
     var m=$("#staff");if(m){m.innerHTML="";opt(m,{id:"any",n:C.anyLabel||"Obojętnie",s:"pierwsza wolna osoba",i:"★"},st.staff,function(id){st.staff=id;st.t=null});
       STAFF.forEach(function(o){opt(m,o,st.staff,function(id){st.staff=id;st.t=null})});}
   }
@@ -176,10 +181,12 @@ contactFields+
     sl.innerHTML=html+'</div>';
     $$("[data-t]",sl).forEach(function(b){b.onclick=function(){st.t=+b.getAttribute("data-t");render()}});
   }
+  function svcPrice(id){var s=SERV.filter(function(x){return x.id===id})[0];return s?s.p:""}
   function svcName(id){var s=SERV.filter(function(x){return x.id===id})[0];return s?s.n:""}
   function staffName(id){if(!id||id==="any")return C.anyLabel||"Obojętnie";var s=STAFF.filter(function(x){return x.id===id})[0];return s?s.n:""}
   function summary(staffOverride){
     var rows=[[C.svcLabel||"Usługa",svcName(st.svc)+(CAL?" ("+dur(SERV.filter(function(x){return x.id===st.svc})[0].min)+")":"")]];
+    var sp=svcPrice(st.svc);if(sp)rows.push(["Cena",sp]);
     if(CAL&&!HIDE)rows.push([C.staffLabel||"Osoba",staffOverride||staffName(st.staff)]);
     if(CAL)rows.push(["Termin",fmtDay(st.day)+", "+tm(st.t)]);else rows.push(["Pasuje mi",fmtDay(st.day)+", "+st.pora.toLowerCase()]);
     return '<dl>'+rows.map(function(r){return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join("")+'</dl>';
@@ -251,10 +258,10 @@ contactFields+
     var name=val("name");
     if(CAL){
       var sid=freeStaff(st.day,st.t)[0];
-      booked={k:key(st.day),day:st.day,a:st.t,b:st.t+svcLen(),sid:sid,svc:svcName(st.svc),name:name,extra:extraLine()};
+      booked={k:key(st.day),day:st.day,a:st.t,b:st.t+svcLen(),sid:sid,svc:svcName(st.svc),price:svcPrice(st.svc),name:name,extra:extraLine()};
       $("#sum5").innerHTML=summary(HIDE?null:staffName(sid)+(st.staff==="any"?" – przydział automatyczny":""));
     }else{
-      booked={day:st.day,pora:st.pora,svc:svcName(st.svc),name:name,extra:extraLine()};
+      booked={day:st.day,pora:st.pora,svc:svcName(st.svc),price:svcPrice(st.svc),name:name,extra:extraLine()};
       $("#sum5").innerHTML=summary();
     }
     dayCache={};st.step=NSTEPS+1;render();renderOwner();
@@ -278,14 +285,14 @@ contactFields+
       if(booked&&booked.k===key(d)){var ci=cols.map(function(c){return c.id}).indexOf(booked.sid),cc=cols[ci];
         g+='<div class="ev new" style="--c:'+cc.c+';grid-row:'+((booked.a-o[0])/STEP+2)+' / span '+((booked.b-booked.a)/STEP)+';grid-column:'+(ci+2)+'"><b>'+esc(booked.svc)+'</b>'+esc(booked.name)+'</div>'}
       box.innerHTML=g+'</div>';
-      n.innerHTML=booked?'<div class="notif"><div class="app"><i></i>Kalendarz · teraz</div><b>Nowa wizyta: '+esc(booked.svc)+'</b>'+esc(fmtDay(booked.day))+', '+tm(booked.a)+(ONE?"":" · "+esc(staffName(booked.sid)))+'<br>'+esc(booked.name)+booked.extra.map(function(x){return '<br><i>'+esc(x)+'</i>'}).join("")+'</div>'+
+      n.innerHTML=booked?'<div class="notif"><div class="app"><i></i>Kalendarz · teraz</div><b>Nowa wizyta: '+esc(booked.svc)+'</b>'+esc(fmtDay(booked.day))+', '+tm(booked.a)+(ONE?"":" · "+esc(staffName(booked.sid)))+(booked.price?' · '+esc(booked.price):'')+'<br>'+esc(booked.name)+booked.extra.map(function(x){return '<br><i>'+esc(x)+'</i>'}).join("")+'</div>'+
         (C.sms===false?'':'<div class="notif"><div class="app"><i class="sms"></i>SMS do klienta · dzień przed wizytą</div><b>Przypomnienie dla klienta</b>'+esc(C.name)+': przypominamy o wizycie '+DOW[booked.day.getDay()]+' '+tm(booked.a)+'. Do zobaczenia!<br><span class="paid">opcja dodatkowa, płatna</span></div>'):
         '<div class="notif"><div class="app"><i></i>Kalendarz · przykład</div><b>Tu pojawi się nowa wizyta</b>Zarezerwuj termin w „Widoku klienta”, a zobaczysz powiadomienie i wpis w kalendarzu.</div>';
     }else{
       $("#cal-title").textContent="Zgłoszenia";$("#legend").innerHTML="";
       var list=(C.inbox||[]).slice();
       var html='<div class="inbox">';
-      if(booked)html+='<div class="msg new"><div class="mt"><b>'+esc(booked.name)+'</b><span>przed chwilą</span></div><div class="ms">'+esc(booked.svc)+'</div>'+booked.extra.map(function(x){return '<div class="mx">'+esc(x)+'</div>'}).join("")+'<div class="mp">Pasuje: '+esc(fmtDay(booked.day))+', '+esc(booked.pora.toLowerCase())+'</div><div class="ma"><span class="chip">Oddzwoń</span><span class="chip">Odpisz e-mailem</span></div></div>';
+      if(booked)html+='<div class="msg new"><div class="mt"><b>'+esc(booked.name)+'</b><span>przed chwilą</span></div><div class="ms">'+esc(booked.svc)+(booked.price?' · '+esc(booked.price):'')+'</div>'+booked.extra.map(function(x){return '<div class="mx">'+esc(x)+'</div>'}).join("")+'<div class="mp">Pasuje: '+esc(fmtDay(booked.day))+', '+esc(booked.pora.toLowerCase())+'</div><div class="ma"><span class="chip">Oddzwoń</span><span class="chip">Odpisz e-mailem</span></div></div>';
       list.forEach(function(m){html+='<div class="msg"><div class="mt"><b>'+esc(m[0])+'</b><span>'+esc(m[1])+'</span></div><div class="ms">'+esc(m[2])+'</div><div class="mx">'+esc(m[3])+'</div><div class="mp">'+esc(m[4])+'</div></div>'});
       box.innerHTML=html+'</div>';
       n.innerHTML=booked?'<div class="notif"><div class="app"><i class="sms"></i>E-mail · teraz</div><b>Nowe zgłoszenie: '+esc(booked.svc)+'</b>'+esc(booked.name)+booked.extra.map(function(x){return '<br><i>'+esc(x)+'</i>'}).join("")+'<br>Pasuje: '+esc(DOW[booked.day.getDay()])+' '+booked.day.getDate()+'.'+(booked.day.getMonth()+1)+', '+esc(booked.pora.toLowerCase())+'</div>':
