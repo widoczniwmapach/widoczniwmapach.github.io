@@ -178,3 +178,5 @@ input[type=file]{min-height:auto;padding:10px;background:var(--soft)}
 .ma{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .chip{display:inline-block;border-radius:999px;background:var(--green-l);color:var(--green-d);font-weight:700;font-size:.85rem;padding:4px 12px}
 .dayplan .sub{margin-top:-4px}
+.opt .pr{margin-left:auto;padding-left:10px;flex:0 0 auto;font-weight:800;color:var(--green-d);text-align:right;font-size:.95rem;max-width:38%;line-height:1.25}
+.opt[aria-pressed="true"] .pr{color:var(--green-d)}
