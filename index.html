@@ -179,6 +179,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 .freebar b{color:var(--green-d)}
 @media (max-width:900px){.prices{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.prices{grid-template-columns:1fr}}
+@media (min-width:901px){.prices>.price:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (min-width:601px) and (max-width:900px){.prices>.price:last-child:nth-child(odd){grid-column:1/-1}}
 /* kalkulator */
 .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
 .calc .card{padding:30px}
@@ -311,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
         <a class="btn btn-primary" href="#kontakt">Zamów bezpłatną diagnozę</a>
         <a class="btn btn-ghost" href="#co-robimy">Zobacz, co robimy</a>
       </div>
-      <p class="note"><span class="dot" aria-hidden="true"></span>Diagnoza Twojej wizytówki i pierwsza naprawa za darmo. Bez umowy i bez podawania haseł.</p>
+      <p class="note"><span class="dot" aria-hidden="true"></span>Diagnoza Twojej wizytówki i pierwsza naprawa za darmo. Bez umowy na lata i bez podawania haseł.</p>
     </div>
 
     <div class="mock" aria-label="Przykładowa wizytówka firmy (warsztatu samochodowego) w Mapach Google, uporządkowana według naszych zasad">
@@ -561,6 +563,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <div class="price"><h3>Strona firmy pod klucz</h3><div class="amt">1 999 zł</div><p>Kompletna strona z projektem, tekstami i publikacją: telefon na górze, usługi, opinie, dojazd, godziny i zdjęcia. Dopracowana na telefonie i komputerze, połączona z wizytówką Google.</p></div>
       <div class="price"><h3>Zestaw do zbierania opinii</h3><div class="amt">199 zł</div><p>Kartka z kodem do zeskanowania telefonem, treść SMS-a i jedno zdanie, które Ty albo pracownik mówicie klientowi przy płaceniu lub odbiorze.</p></div>
       <div class="price"><h3>Odpowiedzi na zaległe opinie</h3><div class="amt">199 zł</div><p>Do 30 opinii z ostatnich 12 miesięcy, najpierw negatywne. Każdą odpowiedź akceptujesz przed publikacją.</p></div>
+      <div class="price"><h3>Rezerwacja online</h3><div class="amt">399 zł</div><p>Klient sam wybiera wolny termin, także gdy firma jest zamknięta. Przycisk rezerwacji w wizytówce Google i na stronie, kalendarz na Twoim koncie Google, bez abonamentu i prowizji. Bez przypomnień SMS.</p></div>
       <div class="price"><h3>Poprawki obecnej strony</h3><div class="amt"><small>od</small> 399 zł</div><p>Na przykład telefon, który da się kliknąć, działający link z wizytówki i poprawki wyglądu na telefonie. Dokładną cenę podajemy na piśmie po diagnozie.</p></div>
     </div>
     <div class="calc-cta">
